@@ -58,6 +58,17 @@ All notable changes to this project are documented here. The format follows [Kee
 - `t2s ingest` skips threads whose `content_hash` matches the stored row: no database write, no `threads/<id>.json` rewrite, and `ingested_at` stays as it was. `--force` rewrites every thread anyway. Each result item reports a `status` of `added`, `updated`, or `skipped`, `t2s ingest --json` prints an object with the three counts plus the `threads` array, and the human output lists only changed threads with a summary of the counts.
 - Schema versioning for `index.db`. New databases stamp `PRAGMA user_version` with the current version. Older databases back up to `index.db.bak-<stamp>` before any change. They then apply pending migrations inside one transaction. The tool refuses a database that is newer than itself, with an actionable message. `t2s doctor` reports the version. `t2s doctor --migrate` applies pending migrations on demand.
 
+### Documentation
+
+- `SKILL.md` now covers the failure modes that show up after the first install. An
+  installed copy carries the `.versions/` snapshots when the skill was edited after
+  distillation, and a loader that finds two `SKILL.md` files with one `name` refuses
+  both. The guide tells you to check with the host's own loader, names the OpenClaw
+  `--agent` requirement, and explains that a file edit made outside `t2s edit` never
+  reaches the index, so a re-import with `--force` rebuilds the row. It also documents
+  renaming a distilled slug with an import and a delete, and how to turn a Hermes session
+  store into a Markdown thread that `t2s ingest` accepts.
+
 ## [0.1.0] — 2026-11-01
 
 First public version.
