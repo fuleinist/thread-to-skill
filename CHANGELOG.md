@@ -68,6 +68,17 @@ All notable changes to this project are documented here. The format follows [Kee
   reaches the index, so a re-import with `--force` rebuilds the row. It also documents
   renaming a distilled slug with an import and a delete, and how to turn a Hermes session
   store into a Markdown thread that `t2s ingest` accepts.
+- `SKILL.md` also records the host-specific install traps, and opens with the headings
+  `t2s validate` asks for. `t2s install --harness openclaw` writes to `~/.openclaw/skills`,
+  a root the current OpenClaw release does not scan for model-visible skills, so the guide
+  installs once per agent workspace with `openclaw skills install ... --agent <id>` and
+  then lints for a duplicate copy. It notes that `t2s` is a native binary on Windows, so
+  MSYS paths are not translated and `C:/...` is required; that the index `category` column
+  silently keeps `uncategorized` for a free-form value and later rewrites the frontmatter
+  to match; that `t2s install` takes the folder from the index row rather than the
+  frontmatter; that `t2s edit` with no `--field` hangs in a shell with no terminal; and
+  that rebuilding `skills_fts` by hand does not re-index a hand-edited file. A publishing
+  section lists the local state a bundle must not ship.
 
 ## [0.1.0] — 2026-11-01
 
