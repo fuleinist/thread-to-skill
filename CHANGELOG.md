@@ -80,6 +80,12 @@ All notable changes to this project are documented here. The format follows [Kee
   that rebuilding `skills_fts` by hand does not re-index a hand-edited file. A publishing
   section lists the local state a bundle must not ship.
 
+### Fixed
+
+- The recorded demo output in `examples/demo-output/` no longer carries the maintainer's
+  local checkout path. The transcripts now show a neutral demo directory, so a reader
+  sees the same output without a path from the machine that produced it.
+
 ## [0.1.0] — 2026-11-01
 
 First public version.
